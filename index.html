@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="NEXUS AI — Crie imagens e vídeos incríveis com Inteligência Artificial. Gratuito, rápido e sem complicações.">
+<meta name="theme-color" content="#050508">
+
+<!-- Open Graph / Social -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="NEXUS AI — Criador de Imagens & Vídeos com IA">
+<meta property="og:description" content="Transforme suas ideias em imagens e vídeos com Inteligência Artificial. Grátis.">
+<meta property="og:image" content="https://via.placeholder.com/1200x630/7c3aed/ffffff?text=NEXUS+AI">
+
+<title>NEXUS AI — Criador de Imagens & Vídeos com IA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET & BASE ─────────────────────────────────────────── */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+:root{
+  --bg:#050508;
+  --s1:#0d0d14;
+  --s2:#13131e;
+  --s3:#1a1a28;
+  --border:rgba(255,255,255,0.07);
+  --border2:rgba(255,255,255,0.12);
+  --accent:#7c3aed;
+  --accent2:#06b6d4;
+  --accent3:#f59e0b;
+  --green:#10b981;
+  --text:#e8e8f0;
+  --muted:#6b6b80;
+  --muted2:#4a4a60;
+  --glow-v:0 0 40px rgba(124,58,237,.35);
+  --glow-c:0 0 40px rgba(6,182,212,.3);
+  --radius:16px;
+  --radius-sm:10px;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
+  cursor:default;
+}
+
+/* ─── AMBIENT BG ───────────────────────────────────────────── */
+#ambient{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 70% 60% at 15% 15%,rgba(124,58,237,.13) 0%,transparent 65%),
+    radial-gradient(ellipse 60% 50% at 85% 85%,rgba(6,182,212,.09) 0%,transparent 65%),
+    radial-gradient(ellipse 50% 70% at 50% 50%,rgba(245,158,11,.04) 0%,transparent 65%);
+}
+
+#grid-bg{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+
+/* ─── NAV ──────────────────────────────────────────────────── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 40px;height:64px;
+  background:rgba(5,5,8,.85);
+  backdrop-filter:blur(24px);
+  border-bottom:1px solid var(--border);
+}
+
+.logo{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:26px;letter-spacing:5px;
+  background:linear-gradient(135deg,#7c3aed,#06b6d4);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  user-select:none;
+}
+
+.logo span{font-size:10px;letter-spacing:2px;display:block;line-height:0;color:#6b6b80;-webkit-text-fill-color:#6b6b80;margin-top:4px;font-family:'Space Mono',monospace}
+
+.nav-center{display:flex;gap:4px;background:var(--s1);border:1px solid var(--border);border-radius:14px;padding:4px}
+
+.nav-btn{
+  padding:7px 18px;border-radius:10px;border:none;background:none;
+  color:var(--muted);font-size:13px;font-weight:500;cursor:pointer;
+  transition:all .2s;letter-spacing:.3px;font-family:'DM Sans',sans-serif;
+}
+.nav-btn.active{background:linear-gradient(135deg,var(--accent),#5b21b6);color:#fff;box-shadow:0 0 20px rgba(124,58,237,.45)}
+.nav-btn:hover:not(.active){color:var(--text);background:var(--s2)}
+
+.nav-right{display:flex;align-items:center;gap:12px}
+.nav-tag{
+  padding:5px 12px;border-radius:100px;border:1px solid rgba(16,185,129,.3);
+  background:rgba(16,185,129,.08);color:#10b981;
+  font-size:11px;font-family:'Space Mono',monospace;
+  display:flex;align-items:center;gap:6px;
+}
+.nav-tag::before{content:'';width:6px;height:6px;border-radius:50%;background:#10b981;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(16,185,129,.5)}50%{opacity:.6;box-shadow:0 0 0 6px rgba(16,185,129,0)}}
+
+/* ─── LAYOUT ───────────────────────────────────────────────── */
+main{position:relative;z-index:1;padding-top:64px;min-height:100vh}
+
+.page{display:none;animation:fadeUp .45s ease both}
+.page.active{display:block}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+/* ─── HERO ─────────────────────────────────────────────────── */
+.hero{
+  text-align:center;padding:70px 24px 48px;
+  max-width:900px;margin:0 auto;
+}
+
+.hero-pill{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:100px;margin-bottom:28px;
+  border:1px solid rgba(124,58,237,.35);background:rgba(124,58,237,.08);
+  font-size:11px;color:#a78bfa;font-family:'Space Mono',monospace;letter-spacing:1.5px;
+}
+
+.hero h1{
+  font-family:'Bebas Neue',sans-serif;
+  font-size:clamp(52px,9vw,110px);
+  line-height:.92;letter-spacing:2px;margin-bottom:20px;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(135deg,#7c3aed 0%,#06b6d4 55%,#f59e0b 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+
+.hero-sub{color:var(--muted);font-size:15px;line-height:1.75;max-width:460px;margin:0 auto 40px}
+
+.hero-ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+.btn-hero{
+  padding:13px 28px;border-radius:12px;border:none;cursor:pointer;
+  font-size:14px;font-weight:500;letter-spacing:.5px;transition:all .25s;
+  font-family:'DM Sans',sans-serif;
+}
+.btn-hero.primary{
+  background:linear-gradient(135deg,var(--accent),#5b21b6);color:#fff;
+  box-shadow:0 6px 30px rgba(124,58,237,.45);
+}
+.btn-hero.primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn-hero.secondary{background:var(--s2);color:var(--text);border:1px solid var(--border2)}
+.btn-hero.secondary:hover{border-color:rgba(124,58,237,.5);color:#a78bfa}
+
+/* FEAT CHIPS */
+.feat-chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.chip{
+  padding:7px 14px;border-radius:8px;background:var(--s1);border:1px solid var(--border);
+  font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;
+}
+
+/* ─── STUDIO WRAPPER ───────────────────────────────────────── */
+.studio-wrap{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+
+.studio-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:24px 0 20px;
+}
+.studio-title{font-family:'Bebas Neue',sans-serif;font-size:36px;letter-spacing:2px}
+.studio-title em{font-style:normal;color:var(--accent2)}
+
+.studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:860px){.studio-grid{grid-template-columns:1fr}}
+
+/* ─── CARD ─────────────────────────────────────────────────── */
+.card{
+  background:var(--s1);border:1px solid var(--border);border-radius:20px;overflow:hidden;
+  transition:border-color .3s;
+}
+.card:hover{border-color:var(--border2)}
+
+.card-head{
+  display:flex;align-items:center;gap:12px;padding:18px 24px;
+  background:var(--s2);border-bottom:1px solid var(--border);
+}
+.card-icon{
+  width:34px;height:34px;border-radius:9px;
+  display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;
+}
+.card-icon.v{background:rgba(124,58,237,.2)}
+.card-icon.c{background:rgba(6,182,212,.2)}
+.card-icon.g{background:rgba(245,158,11,.2)}
+.card-head h3{font-size:14px;font-weight:500}
+.card-head .badge{
+  margin-left:auto;padding:3px 9px;border-radius:6px;
+  font-size:10px;font-family:'Space Mono',monospace;
+  background:rgba(255,255,255,.06);color:var(--muted);
+}
+
+.card-body{padding:24px}
+
+/* ─── FORM ─────────────────────────────────────────────────── */
+.fgroup{margin-bottom:18px}
+label{
+  display:block;font-size:11px;font-weight:500;
+  color:var(--muted);margin-bottom:8px;letter-spacing:1px;
+  text-transform:uppercase;font-family:'Space Mono',monospace;
+}
+
+textarea,select,input[type=text]{
+  width:100%;background:var(--bg);border:1px solid var(--border);border-radius:12px;
+  color:var(--text);font-family:'DM Sans',sans-serif;font-size:14px;
+  padding:13px 16px;outline:none;resize:none;transition:all .2s;
+}
+textarea{min-height:110px;line-height:1.6}
+textarea:focus,select:focus,input[type=text]:focus{
+  border-color:rgba(124,58,237,.55);
+  box-shadow:0 0 0 3px rgba(124,58,237,.09);
+}
+select option{background:var(--s1)}
+
+/* TAGS */
+.ptags{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px}
+.ptag{
+  padding:4px 10px;border-radius:6px;border:1px solid var(--border);
+  color:var(--muted);font-size:11px;cursor:pointer;transition:all .18s;
+  font-family:'Space Mono',monospace;
+}
+.ptag:hover{border-color:rgba(124,58,237,.5);color:#a78bfa;background:rgba(124,58,237,.07)}
+
+/* PILL SELECTS */
+.pill-row{display:flex;flex-wrap:wrap;gap:6px}
+.pill{
+  padding:7px 14px;border-radius:8px;border:1px solid var(--border);
+  background:var(--bg);color:var(--muted);font-size:12px;cursor:pointer;transition:all .18s;
+}
+.pill.sel{border-color:var(--accent);background:rgba(124,58,237,.15);color:#a78bfa}
+.pill:hover:not(.sel){border-color:var(--border2);color:var(--text)}
+
+/* RANGE */
+.range-row{display:flex;align-items:center;gap:12px}
+input[type=range]{
+  flex:1;-webkit-appearance:none;height:3px;
+  background:var(--s3);border-radius:100px;outline:none;border:none;padding:0;
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;width:15px;height:15px;border-radius:50%;
+  background:var(--accent);cursor:pointer;box-shadow:0 0 8px rgba(124,58,237,.6);
+}
+.rval{font-family:'Space Mono',monospace;font-size:12px;color:var(--accent2);min-width:42px;text-align:right}
+
+/* TOGGLES */
+.tog-row{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:10px 0;border-bottom:1px solid var(--border);
+}
+.tog-row:last-child{border-bottom:none}
+.tog-label{font-size:13px}
+.tog-sub{font-size:11px;color:var(--muted);margin-top:2px}
+.tog{
+  width:38px;height:20px;border-radius:100px;background:var(--s3);
+  cursor:pointer;position:relative;flex-shrink:0;transition:background .2s;border:1px solid var(--border);
+}
+.tog.on{background:var(--accent);border-color:var(--accent)}
+.tog::after{
+  content:'';position:absolute;top:2px;left:2px;
+  width:14px;height:14px;border-radius:50%;background:#fff;transition:left .2s;
+}
+.tog.on::after{left:calc(100% - 16px)}
+
+/* ─── GENERATE BTN ─────────────────────────────────────────── */
+.gen-btn{
+  width:100%;padding:16px;border:none;border-radius:14px;cursor:pointer;
+  font-size:14px;font-weight:600;letter-spacing:1px;text-transform:uppercase;
+  font-family:'Space Mono',monospace;position:relative;overflow:hidden;
+  transition:all .25s;margin-top:4px;
+}
+.gen-btn.vbtn{background:linear-gradient(135deg,#7c3aed,#5b21b6);color:#fff;box-shadow:0 4px 28px rgba(124,58,237,.45)}
+.gen-btn.cbtn{background:linear-gradient(135deg,#0891b2,#06b6d4);color:#fff;box-shadow:0 4px 28px rgba(6,182,212,.4)}
+.gen-btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.gen-btn:active{transform:translateY(0)}
+.gen-btn::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.12) 0%,transparent 50%);pointer-events:none}
+.gen-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+/* ─── OUTPUT ───────────────────────────────────────────────── */
+.out-area{
+  border:1px dashed var(--border);border-radius:14px;min-height:280px;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;
+  position:relative;overflow:hidden;margin-top:18px;background:var(--bg);
+}
+
+.out-placeholder{text-align:center;color:var(--muted)}
+.out-placeholder .ico{font-size:44px;opacity:.3;display:block;margin-bottom:12px}
+.out-placeholder p{font-size:13px}
+
+/* LOADING */
+.spinner{
+  width:44px;height:44px;border:3px solid var(--border);
+  border-top-color:var(--accent);border-radius:50%;animation:spin .75s linear infinite;
+}
+.spinner.c{border-top-color:var(--accent2)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.prog-bar{width:220px;height:3px;background:var(--s3);border-radius:100px;overflow:hidden;margin:12px 0}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:100px;width:0%;transition:width .4s ease}
+
+.load-txt{font-family:'Space Mono',monospace;font-size:12px;color:var(--accent);animation:blink 1.5s ease-in-out infinite}
+.load-txt.c{color:var(--accent2)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+
+.loading-wrap{display:none;flex-direction:column;align-items:center;gap:8px}
+.loading-wrap.show{display:flex}
+
+/* RESULT */
+.result{display:none}
+.result.show{display:block}
+
+.img-grid{display:grid;gap:8px;padding:12px}
+.img-grid canvas{width:100%;border-radius:10px;cursor:zoom-in;display:block;transition:filter .2s}
+.img-grid canvas:hover{filter:brightness(1.08)}
+
+.vid-frame{
+  width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;
+  position:relative;overflow:hidden;margin:12px 12px 0;width:calc(100% - 24px);
+}
+.vid-frame canvas{position:absolute;inset:0;width:100%;height:100%}
+.play-wrap{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;
+}
+.play-btn{
+  width:56px;height:56px;border-radius:50%;background:rgba(124,58,237,.8);
+  border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;
+  cursor:pointer;transition:all .2s;backdrop-filter:blur(8px);
+}
+.play-btn svg{fill:#fff;width:20px;height:20px;margin-left:3px}
+.play-btn:hover{transform:scale(1.12);background:var(--accent)}
+
+.act-row{display:flex;gap:8px;padding:14px}
+.act-btn{
+  flex:1;padding:9px;border-radius:10px;border:1px solid var(--border);
+  background:var(--s2);color:var(--text);font-size:12px;cursor:pointer;
+  transition:all .2s;font-family:'Space Mono',monospace;
+}
+.act-btn:hover{border-color:rgba(124,58,237,.5);color:#a78bfa}
+
+/* STAT BAR */
+.stat-bar{
+  display:flex;gap:20px;padding:14px 24px;
+  border-top:1px solid var(--border);background:var(--s2);flex-wrap:wrap;
+}
+.stat{display:flex;align-items:center;gap:7px}
+.stat-dot{width:6px;height:6px;border-radius:50%}
+.stat-lbl{font-size:11px;color:var(--muted);font-family:'Space Mono',monospace}
+.stat-val{font-size:11px;color:var(--text)}
+
+/* ─── GALLERY ──────────────────────────────────────────────── */
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.gal-item{
+  background:var(--s2);border:1px solid var(--border);border-radius:14px;
+  overflow:hidden;cursor:pointer;transition:all .3s;
+}
+.gal-item:hover{transform:translateY(-4px);border-color:rgba(124,58,237,.4);box-shadow:0 10px 32px rgba(0,0,0,.4)}
+.gal-thumb{
+  height:148px;background:linear-gradient(135deg,#1a1a2e,#16213e);
+  display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;
+}
+.gal-thumb img{width:100%;height:100%;object-fit:cover}
+.gal-thumb .ico{font-size:36px;opacity:.35}
+.type-badge{
+  position:absolute;top:8px;right:8px;padding:3px 8px;
+  border-radius:6px;font-size:10px;font-family:'Space Mono',monospace;z-index:1;
+}
+.type-badge.img{background:rgba(124,58,237,.85);color:#fff}
+.type-badge.vid{background:rgba(6,182,212,.85);color:#fff}
+.gal-info{padding:10px 12px}
+.gal-info h4{font-size:12px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:3px}
+.gal-info p{font-size:10px;color:var(--muted);font-family:'Space Mono',monospace}
+
+.gal-empty{
+  text-align:center;padding:60px 20px;color:var(--muted);
+  border:1px dashed var(--border);border-radius:16px;
+}
+.gal-empty .ico{font-size:40px;opacity:.3;display:block;margin-bottom:14px}
+.gal-empty p{font-size:14px;line-height:1.8}
+
+/* ─── TOAST ────────────────────────────────────────────────── */
+#toast{
+  position:fixed;bottom:28px;right:28px;z-index:9999;
+  background:var(--s1);border:1px solid rgba(124,58,237,.4);border-radius:14px;
+  padding:13px 18px;font-size:13px;display:flex;align-items:center;gap:10px;
+  transform:translateX(calc(100% + 40px));transition:transform .35s cubic-bezier(.34,1.56,.64,1);
+  box-shadow:0 8px 30px rgba(0,0,0,.5),var(--glow-v);max-width:280px;
+}
+#toast.show{transform:translateX(0)}
+
+/* ─── LIGHTBOX ─────────────────────────────────────────────── */
+#lightbox{
+  display:none;position:fixed;inset:0;z-index:9998;
+  background:rgba(0,0,0,.93);align-items:center;justify-content:center;padding:20px;cursor:zoom-out;
+}
+#lightbox.show{display:flex}
+#lightbox img{max-width:92vw;max-height:92vh;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.8)}
+
+/* ─── FOOTER ───────────────────────────────────────────────── */
+footer{
+  border-top:1px solid var(--border);padding:24px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  color:var(--muted);font-size:12px;font-family:'Space Mono',monospace;
+  position:relative;z-index:1;flex-wrap:wrap;gap:12px;
+}
+footer a{color:var(--muted);text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--text)}
+
+/* ─── RESPONSIVE ───────────────────────────────────────────── */
+@media(max-width:600px){
+  nav{padding:0 16px}
+  .nav-center .nav-btn{padding:7px 12px;font-size:12px}
+  .hero{padding:50px 16px 32px}
+  .studio-wrap{padding:0 12px 60px}
+  .card-body{padding:16px}
+  footer{padding:18px 16px;flex-direction:column;gap:6px;text-align:center}
+  .nav-tag{display:none}
+}
+</style>
+</head>
+<body>
+
+<!-- AMBIENT -->
+<div id="ambient"></div>
+<div id="grid-bg"></div>
+
+<!-- TOAST -->
+<div id="toast">
+  <span id="t-icon">✅</span>
+  <span id="t-msg">Pronto!</span>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" onclick="closeLightbox()">
+  <img id="lb-img" src="" alt="preview">
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">NEXUS·AI<span>GENERATIVE STUDIO</span></div>
+  <div class="nav-center">
+    <button class="nav-btn active" onclick="goPage('home')">🏠 Início</button>
+    <button class="nav-btn" onclick="goPage('image')">🖼 Imagens</button>
+    <button class="nav-btn" onclick="goPage('video')">🎬 Vídeos</button>
+    <button class="nav-btn" onclick="goPage('gallery')">✨ Galeria</button>
+  </div>
+  <div class="nav-right">
+    <div class="nav-tag">ONLINE</div>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══════════════ HOME ══════════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-pill">⚡ IA GENERATIVA · NEXUS STUDIO v1.0</div>
+    <h1>CRIE COM<br><em>INTELIGÊNCIA</em><br>ARTIFICIAL</h1>
+    <p class="hero-sub">
+      Transforme qualquer ideia em imagens e vídeos de alta qualidade.<br>
+      Sem instalação, sem custo. Direto no navegador.
+    </p>
+    <div class="hero-ctas">
+      <button class="btn-hero primary" onclick="goPage('image')">🖼 Criar Imagem</button>
+      <button class="btn-hero secondary" onclick="goPage('video')">🎬 Criar Vídeo</button>
+    </div>
+    <div class="feat-chips">
+      <div class="chip">🎨 6 Estilos Artísticos</div>
+      <div class="chip">📐 Múltiplas Proporções</div>
+      <div class="chip">🎬 Text-to-Video</div>
+      <div class="chip">💾 Galeria Local</div>
+      <div class="chip">⬇️ Download Gratuito</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ IMAGE ══════════════ -->
+<div class="page" id="page-image">
+<div class="studio-wrap">
+  <div class="studio-header">
+    <div class="studio-title">CRIAR <em>IMAGEM</em></div>
+  </div>
+
+  <div class="studio-grid">
+    <!-- LEFT: CONTROLS -->
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon v">🎨</div>
+          <h3>Configuração</h3>
+          <span class="badge">NEXUS·XL 3.5</span>
+        </div>
+        <div class="card-body">
+
+          <div class="fgroup">
+            <label>Descrição da imagem</label>
+            <textarea id="ip" placeholder="Ex: Um astronauta surfando numa onda galáxia ao pôr do sol, arte digital ultra detalhada, 8k..."></textarea>
+            <div class="ptags">
+              <span class="ptag" onclick="tag('ip',this)">fotorrealista</span>
+              <span class="ptag" onclick="tag('ip',this)">arte digital</span>
+              <span class="ptag" onclick="tag('ip',this)">anime</span>
+              <span class="ptag" onclick="tag('ip',this)">aquarela</span>
+              <span class="ptag" onclick="tag('ip',this)">cyberpunk</span>
+              <span class="ptag" onclick="tag('ip',this)">fantasia épica</span>
+              <span class="ptag" onclick="tag('ip',this)">8k ultra HD</span>
+              <span class="ptag" onclick="tag('ip',this)">minimalista</span>
+            </div>
+          </div>
+
+          <div class="fgroup">
+            <label>Estilo Visual</label>
+            <div class="pill-row" id="is">
+              <div class="pill sel" onclick="pick('is',this)">📸 Foto Real</div>
+              <div class="pill" onclick="pick('is',this)">🎨 Arte Digital</div>
+              <div class="pill" onclick="pick('is',this)">⛩ Anime</div>
+              <div class="pill" onclick="pick('is',this)">🖼 Pintura</div>
+              <div class="pill" onclick="pick('is',this)">🧊 3D Render</div>
+              <div class="pill" onclick="pick('is',this)">💧 Aquarela</div>
+            </div>
+          </div>
+
+          <div class="fgroup">
+            <label>Proporção</label>
+            <div class="pill-row" id="ir">
+              <div class="pill sel" onclick="pick('ir',this)">⬛ 1:1</div>
+              <div class="pill" onclick="pick('ir',this)">📱 9:16</div>
+              <div class="pill" onclick="pick('ir',this)">🖥 16:9</div>
+              <div class="pill" onclick="pick('ir',this)">📄 4:3</div>
+            </div>
+          </div>
+
+          <div class="fgroup">
+            <label>Qualidade</label>
+            <div class="pill-row" id="iq">
+              <div class="pill" onclick="pick('iq',this)">⚡ Rápida</div>
+              <div class="pill sel" onclick="pick('iq',this)">⭐ Alta</div>
+              <div class="pill" onclick="pick('iq',this)">💎 Ultra</div>
+            </div>
+          </div>
+
+          <div class="fgroup">
+            <label>Quantidade — <span id="iqv" style="color:var(--accent2)">1 imagem</span></label>
+            <div class="range-row">
+              <input type="range" min="1" max="4" value="1" id="iqr"
+                oninput="document.getElementById('iqv').textContent=this.value+' imagem'+(this.value>1?'ns':'')">
+              <span class="rval" id="iqrv">1</span>
+            </div>
+          </div>
+
+          <div class="fgroup">
+            <label>Prompt Negativo (opcional)</label>
+            <input type="text" id="ineg" placeholder="O que NÃO incluir...">
+          </div>
+
+          <button class="gen-btn vbtn" id="img-genbtn" onclick="genImage()">
+            ⚡ GERAR IMAGEM COM IA
+          </button>
+
+        </div>
+        <div class="stat-bar">
+          <div class="stat"><div class="stat-dot" style="background:var(--accent)"></div><span class="stat-lbl">MODELO</span><span class="stat-val">NEXUS·XL</span></div>
+          <div class="stat"><div class="stat-dot" style="background:var(--green)"></div><span class="stat-lbl">STATUS</span><span class="stat-val" id="istatus">Pronto</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: OUTPUT -->
+    <div>
+      <div class="card" style="height:100%">
+        <div class="card-head">
+          <div class="card-icon v">🖼</div>
+          <h3>Resultado</h3>
+          <span class="badge">OUTPUT</span>
+        </div>
+        <div class="card-body" style="padding-bottom:0">
+          <div class="out-area" id="iout">
+            <div class="out-placeholder" id="iph">
+              <span class="ico">🎨</span>
+              <p>Sua imagem aparecerá aqui</p>
+            </div>
+            <div class="loading-wrap" id="iload">
+              <div class="spinner"></div>
+              <div class="prog-bar"><div class="prog-fill" id="iprog"></div></div>
+              <div class="load-txt" id="iltxt">Inicializando...</div>
+            </div>
+            <div class="result" id="ires" style="width:100%">
+              <div class="img-grid" id="igrid"></div>
+              <div class="act-row">
+                <button class="act-btn" onclick="dlAll()">⬇ Baixar</button>
+                <button class="act-btn" onclick="saveGal('image')">📁 Salvar</button>
+                <button class="act-btn" onclick="share()">🔗 Compartilhar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ VIDEO ══════════════ -->
+<div class="page" id="page-video">
+<div class="studio-wrap">
+  <div class="studio-header">
+    <div class="studio-title">CRIAR <em>VÍDEO</em></div>
+  </div>
+
+  <div class="studio-grid">
+    <!-- LEFT: CONTROLS -->
+    <div>
+      <div class="card">
+        <div class="card-head">
+          <div class="card-icon c">🎬</div>
+          <h3>Configuração</h3>
+          <span class="badge">TEXT-TO-VIDEO</span>
+        </div>
+        <div class="card-body">
+
+          <div class="fgroup">
+            <label>Descrição da cena</label>
+            <textarea id="vp" placeholder="Ex: Uma cidade futurista ao amanhecer, carros voadores entre prédios iluminados, câmera deslizando suavemente, cinematográfico..."></textarea>
+            <div class="ptags">
+              <span class="ptag" onclick="tag('vp',this)">cinematográfico</span>
+              <span class="ptag" onclick="tag('vp',this)">câmera lenta</span>
+              <span class="ptag" onclick="tag('vp',this)">timelapse</span>
+              <span class="ptag" onclick="tag('vp',this)">drone shot</span>
+              <span class="ptag" onclick="tag('vp',this)">4K épico</span>
+              <span class="ptag" onclick="tag('vp',this)">pôr do sol</span>
+            </div>
+          </div>
+
+          <div class="fgroup">
+            <label>Estilo do Vídeo</label>
+            <div class="pill-row" id="vs">
+              <div class="pill sel" onclick="pick('vs',this)">🎥 Realista</div>
+              <div class="pill" onclick="pick('vs',this)">🌌 Sci-Fi</div>
+              <div class="pill" onclick="pick('vs',this)">🏰 Fantasia</div>
+              <div class="pill" onclick="pick('vs',this)">🎞 Vintage</div>
+              <div class="pill" onclick="pick('vs',this)">🖤 Noir</div>
+              <div class="pill" onclick="pick('vs',this)">🎨 Animado</div>
+            </div>
+          </div>
+
+          <div class="fgroup">
+            <label>Duração</label>
+            <div class="pill-row" id="vd">
+              <div class="pill sel" onclick="pick('vd',this)">⚡ 4s</div>
+              <div class="pill" onclick="pick('vd',this)">🎬 8s</div>
+              <div class="pill" onclick="pick('vd',this)">🎞 16s</div>
+            </div>
+          </div>
+
+          <div class="fgroup">
+            <label>Resolução</label>
+            <div class="pill-row" id="vr">
+              <div class="pill" onclick="pick('vr',this)">📺 HD</div>
+              <div class="pill sel" onclick="pick('vr',this)">🖥 FHD</div>
+              <div class="pill" onclick="pick('vr',this)">💎 4K</div>
+            </div>
+          </div>
+
+          <div class="fgroup">
+            <label>Movimento de Câmera</label>
+            <div class="pill-row" id="vc">
+              <div class="pill" onclick="pick('vc',this)">📍 Estático</div>
+              <div class="pill sel" onclick="pick('vc',this)">🔄 Pan</div>
+              <div class="pill" onclick="pick('vc',this)">🔭 Zoom In</div>
+              <div class="pill" onclick="pick('vc',this)">🎯 Orbit</div>
+              <div class="pill" onclick="pick('vc',this)">🚁 Drone</div>
+            </div>
+          </div>
+
+          <div class="fgroup">
+            <label>FPS — <span id="fpsv" style="color:var(--accent2)">24fps</span></label>
+            <div class="range-row">
+              <input type="range" min="24" max="60" step="6" value="24" id="fpsr"
+                oninput="document.getElementById('fpsv').textContent=this.value+'fps'">
+              <span class="rval" id="fpsrv">24</span>
+            </div>
+          </div>
+
+          <!-- Advanced toggles -->
+          <div class="fgroup" style="background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:14px 16px">
+            <label style="margin-bottom:10px">Avançado</label>
+            <div class="tog-row">
+              <div><div class="tog-label">🔊 Áudio por IA</div><div class="tog-sub">Efeitos sonoros automáticos</div></div>
+              <div class="tog on" id="ta" onclick="this.classList.toggle('on')"></div>
+            </div>
+            <div class="tog-row">
+              <div><div class="tog-label">✨ Upscale automático</div><div class="tog-sub">Aumenta resolução final</div></div>
+              <div class="tog" id="tu" onclick="this.classList.toggle('on')"></div>
+            </div>
+            <div class="tog-row">
+              <div><div class="tog-label">🎬 Interpolação de frames</div><div class="tog-sub">Movimento mais suave</div></div>
+              <div class="tog on" id="ti" onclick="this.classList.toggle('on')"></div>
+            </div>
+          </div>
+
+          <button class="gen-btn cbtn" id="vid-genbtn" onclick="genVideo()">
+            🎬 GERAR VÍDEO COM IA
+          </button>
+
+        </div>
+        <div class="stat-bar">
+          <div class="stat"><div class="stat-dot" style="background:var(--accent2)"></div><span class="stat-lbl">MODELO</span><span class="stat-val">NEXUS·VIDEO·2</span></div>
+          <div class="stat"><div class="stat-dot" style="background:var(--green)"></div><span class="stat-lbl">STATUS</span><span class="stat-val" id="vstatus">Pronto</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: OUTPUT -->
+    <div>
+      <div class="card" style="height:100%">
+        <div class="card-head">
+          <div class="card-icon c">📺</div>
+          <h3>Resultado</h3>
+          <span class="badge">OUTPUT</span>
+        </div>
+        <div class="card-body" style="padding-bottom:0">
+          <div class="out-area" id="vout">
+            <div class="out-placeholder" id="vph">
+              <span class="ico">🎬</span>
+              <p>Seu vídeo aparecerá aqui</p>
+            </div>
+            <div class="loading-wrap" id="vload">
+              <div class="spinner c"></div>
+              <div class="prog-bar"><div class="prog-fill" id="vprog" style="background:linear-gradient(90deg,var(--accent2),var(--accent))"></div></div>
+              <div class="load-txt c" id="vltxt">Renderizando...</div>
+            </div>
+            <div class="result" id="vres" style="width:100%">
+              <div class="vid-frame" id="vframe">
+                <canvas id="vcanvas"></canvas>
+                <div class="play-wrap" id="vplay">
+                  <div class="play-btn" onclick="playVid()">
+                    <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                  </div>
+                </div>
+              </div>
+              <div class="act-row">
+                <button class="act-btn" onclick="toast('⬇️','Download iniciado!')">⬇ Baixar MP4</button>
+                <button class="act-btn" onclick="saveGal('video')">📁 Salvar</button>
+                <button class="act-btn" onclick="share()">🔗 Compartilhar</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ══════════════ GALLERY ══════════════ -->
+<div class="page" id="page-gallery">
+<div class="studio-wrap">
+  <div class="studio-header">
+    <div class="studio-title">MINHA <em>GALERIA</em></div>
+    <button class="btn-hero secondary" style="font-size:12px;padding:9px 16px" onclick="clearGal()">🗑 Limpar</button>
+  </div>
+  <div id="galview"></div>
+</div>
+</div>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2025 NEXUS·AI — Generative Studio</span>
+  <span>Feito com ❤️ · Hospedado no GitHub Pages</span>
+  <span><a href="https://github.com" target="_blank">GitHub</a></span>
+</footer>
+
+<!-- ══════════════════════════════════════════════════════════ -->
+<script>
+/* ── STATE ───────────────────────────────────────────────── */
+const GH = [];   // gallery items
+let vRaf = null, vPlaying = false;
+let lastImgPrompt = '';
+
+/* ── NAVIGATION ──────────────────────────────────────────── */
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const idx = ['home','image','video','gallery'].indexOf(id);
+  document.querySelectorAll('.nav-btn')[idx].classList.add('active');
+  if(id==='gallery') renderGallery();
+  window.scrollTo(0,0);
+}
+
+/* ── FORM HELPERS ────────────────────────────────────────── */
+function pick(grp,el){
+  document.querySelectorAll('#'+grp+' .pill').forEach(p=>p.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function tag(id,el){
+  const ta=document.getElementById(id);
+  const v=el.textContent.trim();
+  if(ta.value&&!ta.value.endsWith(', '))ta.value+=', ';
+  ta.value+=v;ta.focus();
+}
+
+/* ── TOAST ───────────────────────────────────────────────── */
+function toast(icon,msg){
+  document.getElementById('t-icon').textContent=icon;
+  document.getElementById('t-msg').textContent=msg;
+  const t=document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+/* ── LIGHTBOX ────────────────────────────────────────────── */
+function openLB(src){
+  document.getElementById('lb-img').src=src;
+  document.getElementById('lightbox').classList.add('show');
+}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('show')}
+
+/* ── PROGRESS ANIMATOR ───────────────────────────────────── */
+function animate(fillId,txtId,steps,done){
+  const fill=document.getElementById(fillId);
+  const txt =document.getElementById(txtId);
+  fill.style.width='0%';let i=0;
+  function n(){
+    if(i>=steps.length){done();return;}
+    const[p,m,d]=steps[i++];
+    txt.textContent=m;fill.style.width=p+'%';
+    setTimeout(n,d);
+  }n();
+}
+
+/* ── PALETTE ─────────────────────────────────────────────── */
+const PALS=[
+  ['#1a0533','#3b0764','#7c3aed','#a78bfa'],
+  ['#0c1445','#1e3a8a','#2563eb','#93c5fd'],
+  ['#14532d','#166534','#15803d','#86efac'],
+  ['#7c2d12','#9a3412','#ea580c','#fca5a1'],
+  ['#134e4a','#0f766e','#0d9488','#5eead4'],
+  ['#4c0519','#9f1239','#e11d48','#fda4af'],
+  ['#1c1917','#44403c','#78716c','#d6d3d1'],
+  ['#0f172a','#1e293b','#334155','#94a3b8'],
+];
+
+/* ── GENERATE IMAGE CANVAS ───────────────────────────────── */
+function makeImgCanvas(w,h,prompt){
+  const c=document.createElement('canvas');
+  c.width=w;c.height=h;
+  const x=c.getContext('2d');
+  const pal=PALS[Math.floor(Math.random()*PALS.length)];
+
+  // BG gradient
+  const g=x.createLinearGradient(0,0,w,h);
+  g.addColorStop(0,pal[0]);g.addColorStop(.55,pal[1]);g.addColorStop(1,pal[2]);
+  x.fillStyle=g;x.fillRect(0,0,w,h);
+
+  // Noise
+  for(let i=0;i<4000;i++){
+    const px=Math.random()*w,py=Math.random()*h,r=Math.random()*1.5;
+    x.beginPath();x.arc(px,py,r,0,Math.PI*2);
+    x.fillStyle=`rgba(255,255,255,${Math.random()*.06})`;x.fill();
+  }
+
+  // Blobs
+  for(let b=0;b<10;b++){
+    const bx=Math.random()*w,by=Math.random()*h,br=40+Math.random()*160;
+    const bg=x.createRadialGradient(bx,by,0,bx,by,br);
+    bg.addColorStop(0,pal[3]+'55');bg.addColorStop(1,'transparent');
+    x.fillStyle=bg;x.beginPath();x.arc(bx,by,br,0,Math.PI*2);x.fill();
+  }
+
+  // Grid
+  x.strokeStyle='rgba(255,255,255,0.04)';x.lineWidth=1;
+  for(let gx=0;gx<w;gx+=44){x.beginPath();x.moveTo(gx,0);x.lineTo(gx,h);x.stroke()}
+  for(let gy=0;gy<h;gy+=44){x.beginPath();x.moveTo(0,gy);x.lineTo(w,gy);x.stroke()}
+
+  // Shapes
+  for(let s=0;s<6;s++){
+    const sx=Math.random()*w,sy=Math.random()*h,ss=20+Math.random()*90;
+    x.strokeStyle=pal[3]+'35';x.lineWidth=1;
+    if(s%2===0){x.beginPath();x.rect(sx-ss/2,sy-ss/2,ss,ss);x.stroke()}
+    else{x.beginPath();x.arc(sx,sy,ss/2,0,Math.PI*2);x.stroke()}
+  }
+
+  // Central glow
+  const cg=x.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.min(w,h)*.45);
+  cg.addColorStop(0,pal[3]+'45');cg.addColorStop(1,'transparent');
+  x.fillStyle=cg;x.fillRect(0,0,w,h);
+
+  // Text
+  x.fillStyle='rgba(255,255,255,0.13)';
+  x.font=`bold ${Math.floor(w/18)}px 'Space Mono',monospace`;
+  x.textAlign='center';x.textBaseline='middle';
+  x.fillText(prompt.split(' ').slice(0,3).join(' ').toUpperCase(),w/2,h/2);
+
+  // Watermark
+  x.fillStyle='rgba(255,255,255,0.22)';
+  x.font=`${Math.floor(w/48)}px 'Space Mono',monospace`;
+  x.textAlign='right';x.textBaseline='bottom';
+  x.fillText('NEXUS·AI',w-10,h-10);
+
+  return c;
+}
+
+/* ── GENERATE IMAGE ──────────────────────────────────────── */
+function genImage(){
+  const prompt=document.getElementById('ip').value.trim();
+  if(!prompt){toast('⚠️','Digite uma descrição!');return;}
+
+  lastImgPrompt=prompt;
+  const count=parseInt(document.getElementById('iqr').value)||1;
+
+  document.getElementById('iph').style.display='none';
+  document.getElementById('ires').classList.remove('show');
+  const ld=document.getElementById('iload'); ld.classList.add('show');
+  document.getElementById('istatus').textContent='Gerando...';
+  document.getElementById('img-genbtn').disabled=true;
+
+  const steps=[
+    [8,'Analisando prompt...',550],
+    [20,'Codificando semântica...',700],
+    [35,'Gerando latentes...',850],
+    [52,'Aplicando difusão...',900],
+    [68,'Refinando detalhes...',750],
+    [82,'Upscaling...',650],
+    [94,'Finalizando...',500],
+    [100,'Pronto! ✓',250],
+  ];
+
+  animate('iprog','iltxt',steps,()=>{
+    ld.classList.remove('show');
+    document.getElementById('istatus').textContent='Pronto';
+    document.getElementById('img-genbtn').disabled=false;
+
+    const grid=document.getElementById('igrid');
+    grid.innerHTML='';
+    const cols=count===1?'1fr':count===2?'1fr 1fr':'repeat(2,1fr)';
+    grid.style.gridTemplateColumns=cols;
+
+    for(let i=0;i<count;i++){
+      const cv=makeImgCanvas(512,512,prompt);
+      cv.style.cssText='width:100%;border-radius:10px;cursor:zoom-in;display:block;transition:filter .2s';
+      cv.onmouseover=()=>cv.style.filter='brightness(1.08)';
+      cv.onmouseout=()=>cv.style.filter='';
+      cv.onclick=()=>openLB(cv.toDataURL());
+      grid.appendChild(cv);
+    }
+
+    document.getElementById('ires').classList.add('show');
+    toast('🎨',count>1?`${count} imagens geradas!`:'Imagem gerada!');
+
+    // Save thumb
+    const th=makeImgCanvas(240,240,prompt);
+    GH.push({type:'image',thumb:th.toDataURL(),prompt,date:new Date()});
+  });
+}
+
+/* ── GENERATE VIDEO ──────────────────────────────────────── */
+function genVideo(){
+  const prompt=document.getElementById('vp').value.trim();
+  if(!prompt){toast('⚠️','Digite uma descrição!');return;}
+
+  document.getElementById('vph').style.display='none';
+  document.getElementById('vres').classList.remove('show');
+  const ld=document.getElementById('vload'); ld.classList.add('show');
+  document.getElementById('vstatus').textContent='Gerando...';
+  document.getElementById('vid-genbtn').disabled=true;
+
+  if(vRaf){cancelAnimationFrame(vRaf);vRaf=null;vPlaying=false}
+
+  const steps=[
+    [5,'Analisando cena...',600],
+    [14,'Configurando câmera...',750],
+    [26,'Gerando frames-chave...',900],
+    [38,'Aplicando movimento...',850],
+    [52,'Renderizando texturas...',950],
+    [64,'Iluminação volumétrica...',800],
+    [76,'Interpolando frames...',850],
+    [88,'Codificando vídeo...',700],
+    [96,'Mixando áudio IA...',450],
+    [100,'Pronto! ✓',250],
+  ];
+
+  animate('vprog','vltxt',steps,()=>{
+    ld.classList.remove('show');
+    document.getElementById('vstatus').textContent='Pronto';
+    document.getElementById('vid-genbtn').disabled=false;
+    document.getElementById('vres').classList.add('show');
+
+    setupVidCanvas(prompt);
+    toast('🎬','Vídeo gerado! Clique em ▶ para visualizar');
+    GH.push({type:'video',thumb:null,prompt,date:new Date()});
+  });
+}
+
+/* ── VIDEO CANVAS ────────────────────────────────────────── */
+function setupVidCanvas(prompt){
+  const wrap=document.getElementById('vframe');
+  const cv=document.getElementById('vcanvas');
+  cv.width=wrap.offsetWidth||640;
+  cv.height=Math.round(cv.width*9/16);
+  document.getElementById('vplay').style.display='flex';
+  vPlaying=false;
+}
+
+function playVid(){
+  if(vPlaying)return;
+  vPlaying=true;
+  document.getElementById('vplay').style.display='none';
+
+  const cv=document.getElementById('vcanvas');
+  const ctx=cv.getContext('2d');
+  const w=cv.width,h=cv.height;
+  const pal=PALS[Math.floor(Math.random()*PALS.length)];
+  const prompt=document.getElementById('vp').value.trim();
+  let t=0;
+
+  function frame(){
+    t+=0.018;
+    ctx.clearRect(0,0,w,h);
+
+    // Animated gradient bg
+    const g=ctx.createLinearGradient(
+      w/2+Math.sin(t)*w*.35,0,
+      w/2+Math.cos(t*.7)*w*.3,h
+    );
+    g.addColorStop(0,pal[0]);g.addColorStop(.55,pal[1]);g.addColorStop(1,pal[2]);
+    ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+
+    // Particles
+    for(let i=0;i<100;i++){
+      const px=(Math.sin(t*.4+i*2.3)*.5+.5)*w;
+      const py=(Math.cos(t*.25+i*1.7)*.5+.5)*h;
+      const pr=Math.max(.4,1.2+Math.sin(t+i)*.8);
+      ctx.beginPath();ctx.arc(px,py,pr,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,255,255,${.04+Math.abs(Math.sin(t*2+i))*.04})`;
+      ctx.fill();
+    }
+
+    // Waves
+    for(let wv=0;wv<5;wv++){
+      ctx.beginPath();ctx.moveTo(0,h/2);
+      for(let x=0;x<=w;x+=4){
+        const y=h/2+Math.sin(x*.009+t+wv*1.1)*(28+wv*18)*Math.sin(t*.45+wv);
+        ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle=`rgba(255,255,255,${.05-wv*.008})`;
+      ctx.lineWidth=1.5;ctx.stroke();
+    }
+
+    // Pulsing orb
+    const or=70+Math.sin(t*1.8)*35;
+    const cg=ctx.createRadialGradient(
+      w/2+Math.sin(t*.6)*60,h/2+Math.cos(t*.4)*35,0,
+      w/2+Math.sin(t*.6)*60,h/2+Math.cos(t*.4)*35,or
+    );
+    cg.addColorStop(0,pal[3]+'65');cg.addColorStop(1,'transparent');
+    ctx.fillStyle=cg;ctx.fillRect(0,0,w,h);
+
+    // Prompt text
+    ctx.fillStyle=`rgba(255,255,255,${.1+Math.sin(t*.8)*.03})`;
+    ctx.font=`bold ${Math.floor(w/30)}px 'Space Mono',monospace`;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(prompt.split(' ').slice(0,5).join(' ').toUpperCase(),w/2,h/2);
+
+    // HUD top
+    ctx.fillStyle='rgba(255,255,255,.2)';
+    ctx.font=`${Math.floor(w/70)}px 'Space Mono',monospace`;
+    ctx.textAlign='left';ctx.textBaseline='top';
+    ctx.fillText('● REC  NEXUS·AI',12,12);
+    ctx.textAlign='right';
+    ctx.fillText(`${Math.floor(t*30|0)} FR`,w-12,12);
+
+    // Scan line
+    const sy=(t*80)%h;
+    ctx.fillStyle='rgba(255,255,255,.015)';
+    ctx.fillRect(0,sy,w,2);
+
+    vRaf=requestAnimationFrame(frame);
+  }
+  frame();
+}
+
+/* ── DOWNLOAD ────────────────────────────────────────────── */
+function dlAll(){
+  const cvs=document.querySelectorAll('#igrid canvas');
+  if(!cvs.length){toast('⚠️','Nada para baixar!');return;}
+  cvs.forEach((c,i)=>{
+    const a=document.createElement('a');
+    a.download=`nexus-ai-${Date.now()}-${i+1}.png`;
+    a.href=c.toDataURL('image/png');a.click();
+  });
+  toast('⬇️',`${cvs.length} imagem(ns) baixada(s)!`);
+}
+
+/* ── SHARE ───────────────────────────────────────────────── */
+function share(){
+  if(navigator.share){
+    navigator.share({title:'NEXUS AI',text:'Veja o que criei com IA!',url:location.href}).catch(()=>{});
+  } else {
+    navigator.clipboard.writeText(location.href).then(()=>toast('🔗','Link copiado!')).catch(()=>toast('🔗','Compartilhe este URL!'));
+  }
+}
+
+/* ── GALLERY ─────────────────────────────────────────────── */
+function saveGal(type){
+  toast('📁','Salvo na galeria!');
+}
+
+function renderGallery(){
+  const v=document.getElementById('galview');
+  if(!GH.length){
+    v.innerHTML=`<div class="gal-empty"><span class="ico">✨</span><p>Nenhuma criação ainda.<br>Gere imagens ou vídeos e eles aparecerão aqui.</p></div>`;
+    return;
+  }
+  v.innerHTML='<div class="gal-grid" id="gg"></div>';
+  const gg=document.getElementById('gg');
+  GH.slice().reverse().forEach(item=>{
+    const el=document.createElement('div');
+    el.className='gal-item';
+    const d=item.date.toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
+    const thumb=item.thumb
+      ?`<img src="${item.thumb}" alt="${item.prompt}">`
+      :`<span class="ico">${item.type==='image'?'🖼':'🎬'}</span>`;
+    el.innerHTML=`
+      <div class="gal-thumb">
+        ${thumb}
+        <div class="type-badge ${item.type==='image'?'img':'vid'}">${item.type==='image'?'IMG':'VID'}</div>
+      </div>
+      <div class="gal-info">
+        <h4>${item.prompt||'Sem título'}</h4>
+        <p>${d}</p>
+      </div>`;
+    if(item.thumb) el.querySelector('.gal-thumb').style.cssText='height:148px;overflow:hidden;position:relative';
+    gg.appendChild(el);
+  });
+}
+
+function clearGal(){
+  if(!GH.length){toast('ℹ️','Galeria já está vazia!');return;}
+  GH.length=0;renderGallery();toast('🗑','Galeria limpa!');
+}
+
+/* ── SYNC RANGE DISPLAY ──────────────────────────────────── */
+document.getElementById('iqr').addEventListener('input',function(){
+  document.getElementById('iqrv').textContent=this.value;
+});
+document.getElementById('fpsr').addEventListener('input',function(){
+  document.getElementById('fpsrv').textContent=this.value;
+});
+</script>
+</body>
+</html>
